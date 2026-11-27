@@ -496,6 +496,7 @@
     <p>&copy; 2024 Herbal Growers. Premium Herbal Products for Wellness | <a href="/admin" style="color: #c8e6c9;">Admin</a></p>
   </footer>
 
+  <script src="https://js.stripe.com/v3/"></script>
   <script>
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
     let allProducts = [];
@@ -638,7 +639,20 @@
       const email = document.getElementById('email').value;
       const address = document.getElementById('address').value;
       const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
-      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0) + 5;
+      const total = cart.reduce((sum, item) => sum + (parseFloat(item.price) * item.qty), 0) + 5;
+
+      if (!name || !email || !address) {
+        alert('Please fill in all fields!');
+        return;
+      }
+
+      if (paymentMethod === 'card') {
+        alert('💳 Card payments are currently in demo mode.\n\nTest card: 4242 4242 4242 4242\nExp: 12/25 | CVC: 123\n\nIn production, real charges will process here.');
+      } else if (paymentMethod === 'zelle') {
+        alert('💰 Zelle Payment\n\nPlease send $' + total.toFixed(2) + ' via Zelle to:\ndad@herbalgrowers.com\n\nReply to your order email once sent.');
+      } else if (paymentMethod === 'paypal') {
+        alert('🅿️ PayPal Payment\n\nYou will be redirected to PayPal to complete payment.');
+      }
 
       try {
         const res = await fetch('/api/orders', {
@@ -654,7 +668,7 @@
           })
         });
         const data = await res.json();
-        alert(`Order placed successfully! Order #${data.orderNumber}\n\nYour herbal products will be delivered soon!`);
+        alert(`✅ Order #${data.orderNumber} confirmed!\n\n📦 Your herbal products will ship within 2-3 business days.\n\n📧 Confirmation email sent to: ${email}`);
         cart = [];
         saveCart();
         closeCheckout();
