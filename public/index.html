@@ -535,8 +535,8 @@
             <div class="product-category">${p.category}</div>
             <div class="product-name">${p.name}</div>
             <div class="product-desc">${p.description}</div>
-            <div class="product-price">$${p.price.toFixed(2)}</div>
-            <button class="add-btn" onclick="addToCart(${p.id}, '${p.name}', ${p.price})">Add to Cart</button>
+            <div class="product-price">$${parseFloat(p.price).toFixed(2)}</div>
+            <button class="add-btn" onclick="addToCart(${p.id}, '${p.name}', ${parseFloat(p.price)})">Add to Cart</button>
           </div>
         </div>
       `).join('');
@@ -560,7 +560,7 @@
         <div class="cart-item">
           <div class="cart-item-info">
             <div class="cart-item-name">${item.name}</div>
-            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+            <div class="cart-item-price">$${parseFloat(item.price).toFixed(2)}</div>
           </div>
           <div class="item-qty">
             <button class="qty-btn" onclick="decrementQty(${item.id})">−</button>
