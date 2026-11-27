@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herbal Growers - Premium Herbal Products</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5e6d3 0%, #e8f5e9 100%);
+      color: #2c3e50;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2d5016 0%, #558b2f 100%);
+      color: white;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .logo { font-size: 28px; font-weight: bold; }
+    .logo span { color: #c8e6c9; }
+
+    .header-nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-link { color: white; text-decoration: none; font-size: 14px; transition: 0.3s; }
+    .nav-link:hover { color: #c8e6c9; }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .cart-icon:hover { color: #c8e6c9; }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff6b6b;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2d5016 0%, #558b2f 100%);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .hero h1 { font-size: 42px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; opacity: 0.9; }
+
+    .filters {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border: 2px solid #d0d0d0;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #2d5016;
+      color: white;
+      border-color: #2d5016;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+
+    .product-info { padding: 20px; }
+    .product-name { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .product-desc { font-size: 13px; color: #666; margin-bottom: 12px; height: 40px; overflow: hidden; }
+    .product-category { font-size: 11px; color: #999; text-transform: uppercase; margin-bottom: 10px; }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2d5016;
+      margin-bottom: 15px;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2d5016;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover { background: #1b3009; }
+    .add-btn:active { transform: scale(0.98); }
+
+    /* Cart Modal */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; }
+    .modal.active { display: flex; }
+    .modal-content { background: white; width: 90%; max-width: 500px; border-radius: 12px; overflow-y: auto; max-height: 90vh; }
+
+    .modal-header {
+      background: #2d5016;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover { color: #c8e6c9; }
+
+    .modal-body { padding: 20px; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      background: #f9f9f9;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; margin-bottom: 5px; }
+    .cart-item-price { color: #2d5016; font-size: 14px; }
+
+    .item-qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 15px;
+    }
+
+    .qty-btn {
+      background: #e8f5e9;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .qty-btn:hover { background: #2d5016; color: white; }
+
+    .remove-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.2s;
+    }
+
+    .remove-btn:hover { background: #cc5555; }
+
+    .cart-empty { text-align: center; padding: 40px 20px; color: #999; }
+
+    .cart-summary {
+      background: #f9f9f9;
+      padding: 20px;
+      border-top: 2px solid #eee;
+      margin-top: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2d5016;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .checkout-btn, .continue-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .checkout-btn {
+      background: #2d5016;
+      color: white;
+    }
+
+    .checkout-btn:hover { background: #1b3009; }
+
+    .continue-btn {
+      background: white;
+      color: #2d5016;
+      border: 2px solid #2d5016;
+    }
+
+    .continue-btn:hover { background: #f0f0f0; }
+
+    /* Checkout Form */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2d5016;
+      box-shadow: 0 0 0 3px rgba(45,80,22,0.1);
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .payment-option {
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .payment-option:hover { border-color: #2d5016; background: #f9f9f9; }
+    .payment-option.selected { border-color: #2d5016; background: #e8f5e9; }
+
+    .payment-option input { display: none; }
+
+    footer {
+      background: #2d5016;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    .admin-link {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2d5016;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .admin-link:hover { background: #558b2f; }
+
+    @media (max-width: 768px) {
+      .header-nav { gap: 15px; }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .hero h1 { font-size: 28px; }
+      .payment-methods { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">🌿 Herbal<span>Growers</span></div>
+        <div class="header-nav">
+          <a class="nav-link" href="#products">Shop</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#contact">Contact</a>
+          <div class="cart-icon" onclick="toggleCart()">
+            🛒
+            <span class="cart-count" id="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <h1>Premium Herbal Products</h1>
+      <p>Handpicked herbs & natural remedies for wellness</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('Tea')">Tea</button>
+      <button class="filter-btn" onclick="filterProducts('Supplements')">Supplements</button>
+      <button class="filter-btn" onclick="filterProducts('Dried Herbs')">Dried Herbs</button>
+      <button class="filter-btn" onclick="filterProducts('Extracts')">Extracts</button>
+      <button class="filter-btn" onclick="filterProducts('Superfoods')">Superfoods</button>
+      <button class="filter-btn" onclick="filterProducts('Oils')">Oils</button>
+    </div>
+
+    <div class="products-grid" id="products"></div>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Shopping Cart</span>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <span id="subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span id="shipping">$5.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="total">$0.00</span>
+          </div>
+        </div>
+        <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+        <button class="continue-btn" onclick="toggleCart()">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span>Checkout</span>
+        <button class="close-btn" onclick="closeCheckout()">×</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="placeOrder(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="address" required>
+          </div>
+          <div class="form-group">
+            <label>Payment Method</label>
+            <div class="payment-methods">
+              <label class="payment-option selected">
+                <input type="radio" name="payment" value="card" checked>
+                💳 Card
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="paypal">
+                🅿️ PayPal
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="zelle">
+                💰 Zelle
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="apple">
+                🍎 Apple Pay
+              </label>
+            </div>
+          </div>
+          <button class="checkout-btn" type="submit">Complete Order - $<span id="checkoutTotal">0.00</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Herbal Growers. Premium Herbal Products for Wellness | <a href="/admin" style="color: #c8e6c9;">Admin</a></p>
+  </footer>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let allProducts = [];
+    let filteredProducts = [];
+    let currentFilter = 'all';
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        allProducts = await res.json();
+        filteredProducts = allProducts;
+        renderProducts();
+        updateCartCount();
+      } catch (err) {
+        console.error('Failed to load products:', err);
+      }
+    }
+
+    function filterProducts(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (category === 'all') {
+        filteredProducts = allProducts;
+      } else {
+        filteredProducts = allProducts.filter(p => p.category === category);
+      }
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const html = filteredProducts.map(p => `
+        <div class="product-card">
+          <div class="product-image">🌿</div>
+          <div class="product-info">
+            <div class="product-category">${p.category}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-desc">${p.description}</div>
+            <div class="product-price">$${p.price.toFixed(2)}</div>
+            <button class="add-btn" onclick="addToCart(${p.id}, '${p.name}', ${p.price})">Add to Cart</button>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('products').innerHTML = html;
+    }
+
+    function addToCart(id, name, price) {
+      const item = cart.find(i => i.id === id);
+      if (item) {
+        item.qty++;
+      } else {
+        cart.push({ id, name, price, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      alert(name + ' added to cart!');
+    }
+
+    function updateCartUI() {
+      const items = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+          </div>
+          <div class="item-qty">
+            <button class="qty-btn" onclick="decrementQty(${item.id})">−</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="incrementQty(${item.id})">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = cart.length > 0 ? 5 : 0;
+      const total = subtotal + shipping;
+
+      document.getElementById('cartItems').innerHTML = cart.length === 0
+        ? '<div class="cart-empty">Your cart is empty</div>'
+        : items;
+      document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('shipping').textContent = '$' + shipping.toFixed(2);
+      document.getElementById('total').textContent = '$' + total.toFixed(2);
+      document.getElementById('checkoutTotal').textContent = total.toFixed(2);
+      updateCartCount();
+    }
+
+    function incrementQty(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      saveCart();
+      updateCartUI();
+    }
+
+    function decrementQty(id) {
+      const item = cart.find(i => i.id === id);
+      if (item && item.qty > 1) item.qty--;
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function toggleCart() {
+      updateCartUI();
+      document.getElementById('cartModal').classList.toggle('active');
+    }
+
+    function goToCheckout() {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      toggleCart();
+      document.getElementById('checkoutModal').classList.add('active');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('active');
+    }
+
+    async function placeOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const address = document.getElementById('address').value;
+      const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0) + 5;
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: name,
+            customerEmail: email,
+            customerAddress: address,
+            items: cart,
+            total,
+            paymentMethod
+          })
+        });
+        const data = await res.json();
+        alert(`Order placed successfully! Order #${data.orderNumber}\n\nYour herbal products will be delivered soon!`);
+        cart = [];
+        saveCart();
+        closeCheckout();
+        updateCartCount();
+        location.reload();
+      } catch (err) {
+        alert('Failed to place order: ' + err.message);
+      }
+    }
+
+    // Handle payment option selection
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'payment') {
+        document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+        e.target.parentElement.classList.add('selected');
+      }
+    });
+
+    loadProducts();
+  </script>
+</body>
+</html>
